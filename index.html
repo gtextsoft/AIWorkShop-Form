@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — AI Class Webinar</title>
+    <meta
+      name="description"
+      content="Sign up for tomorrow's AI class webinar. We'll send details to your email."
+    />
+    <style>
+      :root {
+        --bg: #0c1222;
+        --panel: #141c2f;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #e8edf7;
+        --muted: #9aa4b8;
+        --accent: #6ee7b7;
+        --accent-dim: rgba(110, 231, 183, 0.15);
+        --danger: #fca5a5;
+        --radius: 14px;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font);
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 10% -10%, rgba(110, 231, 183, 0.12), transparent),
+          radial-gradient(900px 500px at 100% 0%, rgba(99, 102, 241, 0.15), transparent),
+          var(--bg);
+        line-height: 1.5;
+      }
+
+      main {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 3rem;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: clamp(1.25rem, 3vw, 2rem);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      h1 {
+        font-size: clamp(1.35rem, 4vw, 1.65rem);
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.35rem;
+      }
+
+      .lede {
+        color: var(--muted);
+        margin: 0 0 1.25rem;
+        font-size: 0.95rem;
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-dim);
+        border: 1px solid rgba(110, 231, 183, 0.35);
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.35rem;
+        color: var(--text);
+      }
+
+      .field {
+        margin-bottom: 1rem;
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(0, 0, 0, 0.25);
+        color: var(--text);
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 2px solid rgba(110, 231, 183, 0.45);
+        outline-offset: 1px;
+      }
+
+      [data-fs-field][aria-invalid="true"] {
+        border-color: rgba(248, 113, 113, 0.65);
+      }
+
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      [data-fs-error]:not([data-fs-error=""]) {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--danger);
+        margin-top: 0.35rem;
+        min-height: 1.2em;
+      }
+
+      [data-fs-error=""]:not([data-fs-active]) {
+        display: none;
+      }
+
+      [data-fs-error=""][data-fs-active] {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        background: rgba(248, 113, 113, 0.1);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        color: var(--danger);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      [data-fs-error]:empty {
+        min-height: 0;
+      }
+
+      /* Hidden until Formspree marks success with data-fs-active */
+      [data-fs-success]:not([data-fs-active]) {
+        display: none;
+      }
+
+      [data-fs-success][data-fs-active] {
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        background: var(--accent-dim);
+        border: 1px solid rgba(110, 231, 183, 0.35);
+        color: var(--text);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      [data-fs-success][data-fs-active] strong {
+        display: block;
+        color: var(--accent);
+        margin-bottom: 0.35rem;
+      }
+
+      [data-fs-success][data-fs-active] p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        margin-top: 0.25rem;
+        padding: 0.75rem 1rem;
+        border: none;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        color: #0c1222;
+        background: linear-gradient(135deg, #6ee7b7, #34d399);
+      }
+
+      button[type="submit"]:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <span class="badge">Tomorrow</span>
+        <h1>Join the AI class webinar</h1>
+        <p class="lede">
+          Tell us who you are and we’ll follow up with the session link and any prep
+          materials. Fields marked * are required.
+        </p>
+
+        <div data-fs-success role="status" aria-live="polite">
+          <strong>Registration received</strong>
+          <p>
+            Check your email for confirmation and next steps. If you don’t see anything after a few
+            minutes, look in your spam or junk folder.
+          </p>
+        </div>
+        <div data-fs-error role="alert" aria-live="assertive"></div>
+
+        <form id="ai-webinar-registration" action="https://formspree.io/f/mgvzakbo" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="AI Class Webinar — registration (Apr 19, 2026)" />
+
+          <div class="field">
+            <label for="full-name">Full name *</label>
+            <input
+              type="text"
+              id="full-name"
+              name="full_name"
+              autocomplete="name"
+              required
+              data-fs-field
+            />
+            <span data-fs-error="full_name"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              data-fs-field
+            />
+            <span data-fs-error="email"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" data-fs-field />
+            <span data-fs-error="phone"></span>
+            <p class="hint">Optional — useful if we need to reach you quickly.</p>
+          </div>
+
+          <div class="field">
+            <label for="role">Role / organization</label>
+            <input
+              type="text"
+              id="role"
+              name="role_organization"
+              autocomplete="organization"
+              placeholder="e.g. Student, Developer at Acme"
+              data-fs-field
+            />
+            <span data-fs-error="role_organization"></span>
+          </div>
+
+          <div class="field">
+            <label for="experience">AI experience *</label>
+            <select id="experience" name="ai_experience" required data-fs-field>
+              <option value="" disabled selected>Select one</option>
+              <option value="new">New to AI tools</option>
+              <option value="some">Some experience</option>
+              <option value="regular">Use AI regularly</option>
+            </select>
+            <span data-fs-error="ai_experience"></span>
+          </div>
+
+          <div class="field">
+            <label for="goals">What do you want from this session?</label>
+            <textarea
+              id="goals"
+              name="goals"
+              placeholder="Topics, questions, or outcomes you care about…"
+              data-fs-field
+            ></textarea>
+            <span data-fs-error="goals"></span>
+          </div>
+
+          <button type="submit" data-fs-submit-btn>Register for the webinar</button>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      window.formspree =
+        window.formspree ||
+        function () {
+          (formspree.q = formspree.q || []).push(arguments);
+        };
+      formspree("initForm", {
+        formElement: "#ai-webinar-registration",
+        formId: "mgvzakbo",
+        useDefaultStyles: false,
+      });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  </body>
+</html>
